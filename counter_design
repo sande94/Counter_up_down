@@ -1,0 +1,23 @@
+module up_down_counter_ctrl (
+  input  wire                 clk,
+  input  wire                 rst,    // async reset, active‑high
+  input  wire                 up,     // increment when high
+  input  wire                 down,   // decrement when high
+  output reg  [2:0]     count
+);
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      count <= 1'b0;
+    end
+    else begin
+      case ({up, down})
+        2'b10: count <= count + 1'b1;  // only up asserted
+        2'b01: count <= count - 1'b1;  // only down asserted
+        default:
+          count <= count;             // both low (hold) or both high (hold)
+      endcase
+    end
+  end
+
+endmodule
