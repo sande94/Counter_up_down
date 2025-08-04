@@ -1,0 +1,31 @@
+`timescale 1ns/1ps
+module tb;
+  reg clk=0,rst;
+  reg up,down;
+  reg [2:0]count;
+  
+  
+  up_down_counter_ctrl f1(.clk(clk), .rst(rst), .up(up), .down(down), .count(count));
+  
+  always #5 clk = ~clk;
+  
+  initial begin
+    rst= 1;
+    #10;
+    //rst =1;
+    rst =0;
+    repeat(10) begin
+    
+    up = 1;
+    down =0;
+      #10;
+    end
+  end
+  
+  initial begin
+    $dumpfile("xxx.vcd");
+    $dumpvars();
+        #130;
+    $finish();
+  end
+endmodule
